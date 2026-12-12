@@ -1,0 +1,29 @@
+# kube-prometheus-stack, persistent EBS gp3 volumes
+prometheus:
+  prometheusSpec:
+    retention: 3d
+    ruleSelectorNilUsesHelmValues: false
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
+grafana:
+  adminPassword: "ChangeMe-ShopOps!"   # lab only; never commit a real password
+  persistence:
+    enabled: true
+    storageClassName: gp3
+    size: 5Gi
+alertmanager:
+  alertmanagerSpec:
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 2Gi

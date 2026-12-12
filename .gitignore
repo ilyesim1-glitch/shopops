@@ -1,0 +1,5 @@
+terraform/.terraform/
+*.tfstate*
+tfplan
+terraform/backend.hcl
+terraform/incident_handler.zip

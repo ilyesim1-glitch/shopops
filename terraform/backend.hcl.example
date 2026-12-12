@@ -1,0 +1,6 @@
+# Copy to backend.hcl and replace <ACCOUNT_ID> (scripts/bootstrap.sh prints it)
+bucket         = "shopops-tfstate-<ACCOUNT_ID>"
+key            = "shopops/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "shopops-tf-lock"
+encrypt        = true
